@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Room Temperature Prediction</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+
+        <div>
+            <h1>Room Temperature Prediction</h1>
+            <p>AI-Based Temperature Estimation Dashboard</p>
+        </div>
+
+        <div class="project-status">
+            AI Project
+        </div>
+
+    </header>
+
+
+    <!-- Temperature Overview -->
+    <section class="overview">
+
+        <!-- Room Temperature -->
+        <div class="card">
+            <h3>Room Temperature</h3>
+            <h2 id="temperature">Loading...</h2>
+            <p>Actual Temperature</p>
+        </div>
+
+
+        <!-- Humidity -->
+        <div class="card">
+            <h3>Humidity</h3>
+            <h2 id="humidity">Loading...</h2>
+            <p>Humidity Level</p>
+        </div>
+
+
+        <!-- AC Status -->
+        <div class="card">
+            <h3>AC Status</h3>
+            <h2 id="acStatus">Loading...</h2>
+            <p>Air Conditioning</p>
+        </div>
+
+
+        <!-- Best Algorithm -->
+        <div class="card">
+            <h3>Best Algorithm</h3>
+            <h2 id="bestAlgorithm">Loading...</h2>
+            <p>Based on RMSE</p>
+        </div>
+
+    </section>
+
+
+    <!-- Algorithm Performance Comparison -->
+    <section class="dashboard-section">
+
+        <h2>Algorithm Performance Comparison</h2>
+
+        <div class="algorithm-container">
+
+
+            <!-- Kalman Filter -->
+            <div class="algorithm-card">
+
+                <h3>Kalman Filter</h3>
+
+                <p>
+                    MAE:
+                    <span id="kalmanMAE">Loading...</span>
+                </p>
+
+                <p>
+                    RMSE:
+                    <span id="kalmanRMSE">Loading...</span>
+                </p>
+
+            </div>
+
+
+            <!-- Hidden Markov Model -->
+            <div class="algorithm-card">
+
+                <h3>Hidden Markov Model</h3>
+
+                <p>
+                    MAE:
+                    <span id="hmmMAE">Loading...</span>
+                </p>
+
+                <p>
+                    RMSE:
+                    <span id="hmmRMSE">Loading...</span>
+                </p>
+
+            </div>
+
+
+            <!-- Dynamic Bayesian Network -->
+            <div class="algorithm-card">
+
+                <h3>Dynamic Bayesian Network</h3>
+
+                <p>
+                    MAE:
+                    <span id="dbnMAE">Loading...</span>
+                </p>
+
+                <p>
+                    RMSE:
+                    <span id="dbnRMSE">Loading...</span>
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- Temperature Prediction Chart -->
+    <section class="dashboard-section">
+
+        <h2>Temperature Prediction Analysis</h2>
+
+        <div class="chart-container">
+
+            <canvas id="temperatureChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
