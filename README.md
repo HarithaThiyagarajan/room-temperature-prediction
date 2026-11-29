@@ -1,40 +1,57 @@
-# Room Temperature Prediction
+- CSS
+- JavaScript
 
-## Project Overview
+### Frontend Files
 
-This project explores room temperature estimation using three AI and statistical approaches: **Kalman Filter, Hidden Markov Model (HMM), and Dynamic Bayesian Network (DBN).**
+- `frontend/index.html` — dashboard structure.
+- `frontend/style.css` — dashboard styling.
+- `frontend/script.js` — frontend functionality.
 
-The project uses a simulated dataset containing room temperature, noisy temperature measurements, humidity, and air conditioner (AC) status.
+## Project Structure
 
-It also includes a web-based frontend dashboard to present the project results and provide a user-friendly interface.
+```text
+room-temperature-prediction/
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── room_temperature_prediction.py
+├── dataset.py
+├── room_temperature_results.csv
+├── room_temperature_test_predictions.csv
+├── model_comparison.csv
+├── requirements.txt
+└── README.md
+```
 
-## Algorithms
+## Installation
 
-- **Kalman Filter:** Estimates temperature by reducing sensor noise.
-- **Hidden Markov Model (HMM):** Identifies hidden states from temperature and humidity observations.
-- **Dynamic Bayesian Network (DBN):** Uses discretized temperature, humidity, and AC status to estimate temperature categories.
+Install Python 3.13 and the required dependencies:
 
-## Model Evaluation
+```bash
+py -3.13 -m pip install -r requirements.txt
+```
 
-The models are compared using:
+## Run the Python Project
 
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
+```bash
+py -3.13 room_temperature_prediction.py
+```
 
-### Performance Comparison
+## Run the Frontend Dashboard
 
-| Algorithm | MAE (°C) | RMSE (°C) |
-|---|---:|---:|
-| Kalman Filter | 0.2680 | 0.3314 |
-| HMM | 2.2913 | 2.6204 |
-| DBN | 1.2608 | 1.4640 |
+Open `frontend/index.html` in a web browser.
 
-**Best-performing model in this experiment:** Kalman Filter, with the lowest MAE and RMSE.
+## Technologies Used
 
-The results are specific to the simulated dataset and current implementation.
-
-## Frontend Dashboard
-
-The project includes a frontend interface developed using:
-
+- Python
 - HTML
+- CSS
+- JavaScript
+- Pandas
+- NumPy
+- Matplotlib
+
+## Note
+
+The dataset is simulated for educational purposes. The comparison does not establish which algorithm is best for every real-world room-temperature prediction task.
