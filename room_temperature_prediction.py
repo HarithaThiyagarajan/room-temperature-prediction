@@ -377,3 +377,26 @@ print("1. room_temperature_results.csv")
 print("2. room_temperature_test_predictions.csv")
 print("3. model_comparison.csv")
 print("\nAll three algorithms completed!")
+
+# ==========================================
+# 9. SAVE TRAINED MODEL COMPONENTS
+# ==========================================
+
+import pickle
+
+model_data = {
+    "hmm": hmm,
+    "state_temperature_means": state_temperature_means,
+    "cpt": cpt,
+    "category_means": category_means,
+    "kalman_estimate": estimate,
+    "kalman_uncertainty": uncertainty,
+    "process_noise": process_noise,
+    "measurement_noise": measurement_noise,
+    "hmm_features": train[features].to_numpy()
+}
+
+with open("temperature_models.pkl", "wb") as file:
+    pickle.dump(model_data, file)
+
+print("\nTrained models saved successfully!")

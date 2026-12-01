@@ -70,6 +70,80 @@
     </section>
 
 
+<!-- LIVE TEMPERATURE PREDICTION -->
+<section class="dashboard-section">
+
+    <h2>Live Temperature Prediction</h2>
+
+    <div class="algorithm-container">
+
+        <div class="algorithm-card">
+
+            <form id="predictionForm">
+
+                <p>Temperature (°C)</p>
+                <input
+                    type="number"
+                    id="inputTemperature"
+                    value="29"
+                    step="0.1"
+                    required
+                >
+
+                <p>Humidity (%)</p>
+                <input
+                    type="number"
+                    id="inputHumidity"
+                    value="60"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    required
+                >
+
+                <p>AC Status</p>
+                <select id="inputAC">
+                    <option value="1">ON</option>
+                    <option value="0">OFF</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit" id="predictButton">
+                    Predict Temperature
+                </button>
+
+            </form>
+
+            <p id="predictionMessage"></p>
+
+        </div>
+
+    </div>
+
+    <div class="algorithm-container">
+
+        <div class="algorithm-card">
+            <h3>Kalman Filter</h3>
+            <h2 id="liveKalman">-- °C</h2>
+        </div>
+
+        <div class="algorithm-card">
+            <h3>Hidden Markov Model</h3>
+            <h2 id="liveHMM">-- °C</h2>
+        </div>
+
+        <div class="algorithm-card">
+            <h3>Dynamic Bayesian Network</h3>
+            <h2 id="liveDBN">-- °C</h2>
+        </div>
+
+    </div>
+
+</section>
+
+
+
     <!-- Algorithm Performance Comparison -->
     <section class="dashboard-section">
 

@@ -505,3 +505,96 @@ document.addEventListener("DOMContentLoaded", function () {
     loadDashboard();
 
 });
+
+/* =========================================
+   10. LIVE TEMPERATURE PREDICTION
+========================================= */
+
+const predictionForm = document.getElementById("predictionForm");
+
+if (predictionForm) {
+
+    predictionForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const temperature = Number(
+            document.getElementById("inputTemperature").value
+        );
+
+        const humidity = Number(
+            document.getElementById("inputHumidity").value
+        );
+
+        const ac_status = Number(
+            document.getElementById("inputAC").value
+        );
+
+        const button = document.getElementById("predictButton");
+        const message = document.getElementById("predictionMessage");
+
+        button.disabled = true;
+        button.textContent = "Predicting...";
+
+        message.textContent = "Generating predictions...";
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:5000/predict",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        temperature: temperature,
+                        humidity: humidity,
+                        ac_status: ac_status
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Prediction failed");
+            }
+
+            // Display all three predictions
+
+            document.getElementById("liveKalman").textContent =
+                result.predictions.kalman_filter.toFixed(2) + " °C";
+
+            document.getElementById("liveHMM").textContent =
+                result.predictions.hmm.toFixed(2) + " °C";
+
+            document.getElementById("liveDBN").textContent =
+                result.predictions.dbn.toFixed(2) + " °C";
+
+            message.textContent =
+                "Predictions generated successfully! Best algorithm: " +
+                result.best_algorithm;
+
+        }
+
+        catch (error) {
+
+            console.error("Prediction error:", error);
+
+            message.textContent = "Error: " + error.message;
+
+        }
+
+        finally {
+
+            button.disabled = false;
+            button.textContent = "Predict Temperature";
+
+        }
+
+    });
+
+}

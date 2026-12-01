@@ -20,6 +20,7 @@ async function loadCSV(filename) {
 /* =========================================
    2. CONVERT CSV TEXT INTO JAVASCRIPT DATA
 ========================================= */
+
 function parseCSV(csvText) {
 
     const lines = csvText.trim().split(/\r?\n/);
@@ -39,6 +40,7 @@ function parseCSV(csvText) {
         const values = splitCSVLine(line);
 
         const row = {};
+
         headers.forEach((header, index) => {
             row[header] = (values[index] || "").trim();
         });
@@ -65,6 +67,7 @@ function splitCSVLine(line) {
         const character = line[i];
 
         if (character === '"') {
+
             if (insideQuotes && line[i + 1] === '"') {
                 currentValue += '"';
                 i++;
@@ -88,6 +91,7 @@ function splitCSVLine(line) {
 
     return values;
 }
+
 
 /* =========================================
    4. HELPER FUNCTIONS
@@ -117,6 +121,7 @@ function formatNumber(value) {
 function showValue(id, value) {
 
     const element = getElement(id);
+
     if (element) {
         element.textContent = value;
     }
@@ -135,6 +140,7 @@ function displayTemperature(results) {
 
     // Get the latest available record
     const latest = results[results.length - 1];
+
     showValue(
         "temperature",
         formatNumber(latest.temperature) + " °C"
@@ -156,6 +162,7 @@ function displayTemperature(results) {
     } else if (["0", "off", "false", "no"].includes(ac)) {
         acText = "OFF";
     }
+
     showValue("acStatus", acText);
 }
 
@@ -182,6 +189,7 @@ function displayAlgorithmMetrics(comparison) {
         mae: "hmmMAE",
         rmse: "hmmRMSE"
     },
+
     "dbn": {
         mae: "dbnMAE",
         rmse: "dbnRMSE"
@@ -210,6 +218,7 @@ function displayAlgorithmMetrics(comparison) {
         if (!algorithm) {
             return;
         }
+
         const mae = getNumber(row["MAE (°C)"]);
         const rmse = getNumber(row["RMSE (°C)"]);
 
@@ -230,6 +239,7 @@ function displayAlgorithmMetrics(comparison) {
         if (rmse !== null && rmse < lowestRMSE) {
 
             lowestRMSE = rmse;
+
             bestAlgorithm = row["Algorithm"];
 
         }
@@ -253,6 +263,7 @@ function displayAlgorithmMetrics(comparison) {
 function displayTemperatureChart(predictions) {
 
     const canvas = getElement("temperatureChart");
+
     if (!canvas) {
         throw new Error("Temperature chart canvas not found.");
     }
@@ -274,6 +285,7 @@ function displayTemperatureChart(predictions) {
     const actualTemperature = predictions.map(row =>
         getNumber(row.temperature)
     );
+
 
     // Extract algorithm predictions
     const kalmanPrediction = predictions.map(row =>
@@ -299,6 +311,7 @@ function displayTemperatureChart(predictions) {
             labels: labels,
 
             datasets: [
+
                 {
                     label: "Actual Temperature",
                     data: actualTemperature,
@@ -308,6 +321,7 @@ function displayTemperatureChart(predictions) {
                     pointRadius: 0,
                     tension: 0.3
                 },
+
                 {
                     label: "Kalman Filter",
                     data: kalmanPrediction,
@@ -317,6 +331,7 @@ function displayTemperatureChart(predictions) {
                     pointRadius: 0,
                     tension: 0.3
                 },
+
                 {
                     label: "Hidden Markov Model",
                     data: hmmPrediction,
@@ -326,6 +341,7 @@ function displayTemperatureChart(predictions) {
                     pointRadius: 0,
                     tension: 0.3
                 },
+
                 {
                     label: "Dynamic Bayesian Network",
                     data: dbnPrediction,
@@ -346,6 +362,7 @@ function displayTemperatureChart(predictions) {
             responsive: true,
 
             maintainAspectRatio: false,
+
             interaction: {
                 mode: "index",
                 intersect: false
@@ -368,6 +385,7 @@ function displayTemperatureChart(predictions) {
             scales: {
 
                 x: {
+
                     ticks: {
                         color: "#cbd5e1",
                         maxTicksLimit: 10
@@ -386,6 +404,7 @@ function displayTemperatureChart(predictions) {
                 },
 
                 y: {
+
                     ticks: {
                         color: "#cbd5e1"
                     },
@@ -410,6 +429,7 @@ function displayTemperatureChart(predictions) {
 
 }
 
+
 /* =========================================
    8. LOAD ALL PROJECT DATA
 ========================================= */
@@ -421,13 +441,15 @@ async function loadDashboard() {
         console.log("Loading room temperature data...");
 
 
-        // Load all three CSV files from docs folder
+        // Load all three CSV files
+        // ../ means go one folder level up
 
         const [comparison, predictions, results] = await Promise.all([
 
             loadCSV("./model_comparison.csv"),
 
             loadCSV("./room_temperature_test_predictions.csv"),
+
             loadCSV("./room_temperature_results.csv")
 
         ]);
@@ -453,6 +475,7 @@ async function loadDashboard() {
             "temperature",
             "Data unavailable"
         );
+
         showValue(
             "humidity",
             "Data unavailable"
@@ -482,3 +505,96 @@ document.addEventListener("DOMContentLoaded", function () {
     loadDashboard();
 
 });
+
+/* =========================================
+   10. LIVE TEMPERATURE PREDICTION
+========================================= */
+
+const predictionForm = document.getElementById("predictionForm");
+
+if (predictionForm) {
+
+    predictionForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const temperature = Number(
+            document.getElementById("inputTemperature").value
+        );
+
+        const humidity = Number(
+            document.getElementById("inputHumidity").value
+        );
+
+        const ac_status = Number(
+            document.getElementById("inputAC").value
+        );
+
+        const button = document.getElementById("predictButton");
+        const message = document.getElementById("predictionMessage");
+
+        button.disabled = true;
+        button.textContent = "Predicting...";
+
+        message.textContent = "Generating predictions...";
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:5000/predict",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        temperature: temperature,
+                        humidity: humidity,
+                        ac_status: ac_status
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Prediction failed");
+            }
+
+            // Display all three predictions
+
+            document.getElementById("liveKalman").textContent =
+                result.predictions.kalman_filter.toFixed(2) + " °C";
+
+            document.getElementById("liveHMM").textContent =
+                result.predictions.hmm.toFixed(2) + " °C";
+
+            document.getElementById("liveDBN").textContent =
+                result.predictions.dbn.toFixed(2) + " °C";
+
+            message.textContent =
+                "Predictions generated successfully! Best algorithm: " +
+                result.best_algorithm;
+
+        }
+
+        catch (error) {
+
+            console.error("Prediction error:", error);
+
+            message.textContent = "Error: " + error.message;
+
+        }
+
+        finally {
+
+            button.disabled = false;
+            button.textContent = "Predict Temperature";
+
+        }
+
+    });
+
+}
